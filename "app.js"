@@ -1,0 +1,125 @@
+const ideas = {
+  teacher: [
+    {
+      emoji: '👨‍🏫',
+      title: 'Мой день учителя',
+      script: 'Показываю, как проходит мой день: подготовка к урокам, проверка тетрадей, общение с учениками. Всё в быстром темпе с музыкой.',
+      caption: 'День учителя в одну минуту! 📚✨ Это моя реальность каждый день. Спасибо за внимание к нашей профессии!',
+      hashtags: '#учитель #школа #деньучителя #образование #учительская #школьная_жизнь #мойдень'
+    },
+    {
+      emoji: '📝',
+      title: 'Смешные ошибки учеников',
+      script: 'Показываю забавные ошибки из тетрадей учеников с комментариями и смехом.',
+      caption: 'Когда ученики пишут... 😂 Это золото! Люблю свою работу за такие моменты!',
+      hashtags: '#учитель #смешно #ошибки #школа #юмор #учительский_юмор'
+    }
+  ],
+  students: [
+    {
+      emoji: '🎓',
+      title: 'Жизнь студента',
+      script: 'Быстрый монтаж: лекции, перерывы, общага, учёба до ночи, кофе, сон.',
+      caption: 'Студенческая жизнь в одном видео! ☕📚 Кто это понимает? 😅',
+      hashtags: '#студент #университет #студенческая_жизнь #учёба #общага'
+    }
+  ],
+  school: [
+    {
+      emoji: '🏫',
+      title: 'Школьные перемены',
+      script: 'Показываю, как проходят перемены: шум, беготня, смех, учителя ловят учеников.',
+      caption: 'Школьные перемены - это хаос! 😂 Помните эти времена?',
+      hashtags: '#школа #перемены #школьная_жизнь #ностальгия #школьные_воспоминания'
+    }
+  ],
+  life: [
+    {
+      emoji: '✨',
+      title: 'Мотивация на день',
+      script: 'Вдохновляющее видео с позитивными цитатами и красивыми кадрами.',
+      caption: 'Начни день с улыбки! 🌟 Ты сможешь всё!',
+      hashtags: '#мотивация #позитив #вдохновение #жизнь #успех'
+    }
+  ],
+  travel: [
+    {
+      emoji: '✈️',
+      title: 'Путешествие в школу',
+      script: 'Забавное видео о том, как ученики добираются до школы: на машине, автобусе, пешком.',
+      caption: 'Как вы добираетесь до школы? 🚌🚗 Поделитесь в комментариях!',
+      hashtags: '#путешествие #школа #дорога #транспорт #школьная_жизнь'
+    }
+  ],
+  motivation: [
+    {
+      emoji: '💪',
+      title: 'Мотивация учиться',
+      script: 'Видео о том, почему важно учиться: будущее, возможности, мечты.',
+      caption: 'Учись сейчас - живи потом! 📚💡 Твоё будущее начинается сегодня!',
+      hashtags: '#мотивация #учёба #образование #будущее #успех #мечты'
+    }
+  ],
+  creativity: [
+    {
+      emoji: '🎨',
+      title: 'Творческие идеи',
+      script: 'Показываю простые творческие проекты: рисунки, поделки, DIY.',
+      caption: 'Творчество - это жизнь! 🎨✨ Что вы создаёте?',
+      hashtags: '#творчество #искусство #DIY #поделки #рисунок #вдохновение'
+    }
+  ],
+  sports: [
+    {
+      emoji: '⚽',
+      title: 'Спортивные моменты',
+      script: 'Видео со спортивных мероприятий: футбол, волейбол, легкая атлетика.',
+      caption: 'Спорт - это жизнь! 🏆💪 Кто ваш любимый вид спорта?',
+      hashtags: '#спорт #физкультура #здоровье #школьный_спорт #активность'
+    }
+  ]
+};
+
+function getRandomIdea() {
+  const categories = Object.keys(ideas);
+  const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+  const categoryIdeas = ideas[randomCategory];
+  const randomIdea = categoryIdeas[Math.floor(Math.random() * categoryIdeas.length)];
+  return randomIdea;
+}
+
+function renderApp() {
+  const app = document.getElementById('app');
+  const idea = getRandomIdea();
+  
+  app.innerHTML = `
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: 'Poppins', sans-serif;">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #6366f1; font-size: 2.5em; margin: 0;">Генератор идей для Reels</h1>
+        <p style="color: #666; font-size: 1.1em;">Получи идею для Instagram Reels за одну секунду!</p>
+      </div>
+      
+      <div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); padding: 30px; border-radius: 15px; color: white; margin-bottom: 20px;">
+        <div style="font-size: 3em; margin-bottom: 10px;">${idea.emoji}</div>
+        <h2 style="margin: 10px 0; font-size: 1.8em;">${idea.title}</h2>
+        <p style="margin: 15px 0; font-size: 1.1em; line-height: 1.6;">${idea.script}</p>
+      </div>
+      
+      <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+        <h3 style="color: #333; margin-top: 0;">Подпись для поста:</h3>
+        <p style="color: #666; font-size: 1em; line-height: 1.6;">${idea.caption}</p>
+      </div>
+      
+      <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+        <h3 style="color: #333; margin-top: 0;">Хештеги:</h3>
+        <p style="color: #6366f1; font-size: 0.95em;">${idea.hashtags}</p>
+      </div>
+      
+      <button onclick="location.reload()" style="width: 100%; padding: 15px; background: #6366f1; color: white; border: none; border-radius: 10px; font-size: 1.1em; cursor: pointer; font-weight: bold;">
+        Получить новую идею
+      </button>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', renderApp);
